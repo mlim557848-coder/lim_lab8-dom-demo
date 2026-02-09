@@ -1,0 +1,148 @@
+/* style.css — very minimal + shadows + smooth transitions (light mode only) */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #f0f9ff;                    /* soft light blue background */
+    color: #0f0f0f;
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+/* Centered narrow container */
+.container {
+    max-width: 360px;
+    width: 90%;
+    margin: 60px auto;
+    padding: 28px 20px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+/* Typography */
+h1 {
+    font-size: 1.85rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 0.9rem;
+    color: #111111;
+}
+
+#title {
+    text-transform: uppercase;
+}
+
+#description {
+    text-align: center;
+    color: #555555;
+    margin-bottom: 1.8rem;
+    font-size: 1rem;
+}
+
+/* Minimal inputs */
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto 14px auto;
+    padding: 11px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 1rem;
+    background: white;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+    display: block;
+}
+
+input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    transform: translateY(-1px);
+}
+
+input::placeholder {
+    color: #a1a1aa;
+}
+
+/* Colored Submit Button */
+button#btnClick {
+    width: 100%;
+    max-width: 200px;
+    margin: 0 auto 24px auto;
+    padding: 11px;
+    background: #3b82f6;                    /* nice blue */
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.28s ease;
+    box-shadow: 0 3px 10px rgba(59, 130, 246, 0.2);
+    display: block;
+}
+
+button#btnClick:hover {
+    background: #2563eb;                    /* darker blue on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+}
+
+button#btnClick:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 8px rgba(59, 130, 246, 0.25);
+}
+
+button#btnClick.clicked {
+    background: #166534;
+}
+
+/* Output */
+#output {
+    max-width: 320px;
+    margin: 20px auto;
+    padding: 16px;
+    background: #fafafa;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    font-size: 0.98rem;
+}
+
+#output p {
+    margin: 0.55rem 0;
+    padding: 0.4rem 0;
+}
+
+/* Your color classes */
+#output p[style*="color:blue"]       { color: #1d4ed8; }
+#output p[style*="color:green"]      { color: #15803d; }
+#output p[style*="color:orange"]     { color: #c2410c; }
+#output p[style*="color:purple"]     { color: #7c3aed; }
+#output p[style*="color:darkblue"]   { color: #1e40af; }
+#output p[style*="color:darkgreen"]  { color: #166534; font-weight: 500; }
+#output p[style*="color:darkred"]    { color: #991b1b; font-weight: 500; }
+
+#output p[style*="color:#555"] {
+    color: #555555 !important;
+    font-size: 0.92rem;
+}
+
+/* Mobile adjustment */
+@media (max-width: 400px) {
+    .container {
+        margin: 40px auto;
+        padding: 24px 18px;
+    }
+    input, button, #output {
+        max-width: 100%;
+    }
+}
